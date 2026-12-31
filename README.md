@@ -6,6 +6,10 @@ A bag can have a clean front and a perfect hardware close-up yet still be missin
 
 [Open the example output](examples/shot-list.csv) · [Download the n8n workflow](n8n/fashion-shot-list.json) · [Read the agent instructions](skills/lookgrain-shoot-preflight/SKILL.md)
 
+## Try it in a browser
+
+[Download the offline exercise](https://github.com/founderphantom/lookgrain-shoot-preflight/raw/refs/heads/main/Before-generating.html) and open the saved HTML file in a browser. No installation is required. Start with two decisions, then check the four examples or paste up to 250 product rows from a spreadsheet. Product photos stay off the page. External links open online.
+
 ## Try the four-product example
 
 | Product | Evidence supplied | Decision |

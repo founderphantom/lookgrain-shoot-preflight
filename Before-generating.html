@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Before generating · Lookgrain workshop</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#1c302c;margin:auto;padding:22px 5% 50px;max-width:1150px;font:16px/1.48 Arial,sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid; padding:0 0 17px}header b{font:bold 25px/1 Georgia;letter-spacing:-1.5px}header b:before{display:inline-block;content:'';width:12px;height:12px;border-radius:50%;background:#266d53;margin-right:6px}small{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase}h1,h2,h3{font:normal 52px/1.03 Georgia;letter-spacing:-.046em;margin:0}h1{font-size:clamp(38px,6vw,75px);margin:40px 0 16px}h2{font-size:clamp(31px,4vw,43px);margin:12px 0}h3{font-size:30px;margin:10px 0}em,a{color:#176248}a{text-underline-offset:3px}p{margin:9px 0 18px;max-width:720px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.case{background:#e3eae1;padding:22px;display:flex;flex-direction:column}.case:last-child{background:#eee5d9}.case p{flex:1;margin-top:4px}.case label{display:flex;gap:10px;align-items:center;cursor:pointer;padding:10px 1px;min-height:42px;border-top:1px solid #1c302c35}.case label:has(input:checked){font-weight:600}input{accent-color:#155040;width:18px;height:18px}button{border:1px solid #274d42;border-radius:3px;background:transparent;color:#193930;padding:13px 17px;cursor:pointer;font:600 15px Arial;min-height:46px}button.go{background:#1c4538;color:#fff}button:hover{background:#296149;color:#fff}button:disabled{cursor:default;background:#e8e4da;border-color:#ccc7bc;color:#757269}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #2255ab;outline-offset:3px}section{margin-top:32px;padding-top:25px;border-top:1px solid #b9bbae}.buttons{margin-top:16px}.sm{font-size:14px;color:#47564d}.answer{margin-top:15px;padding:16px;background:#fffcf6;border-left:3px solid #287752}.answer p{margin:4px 0}textarea{width:100%;display:block;font:14px/1.7 Consolas,monospace;white-space:pre;padding:13px;background:#fffef9;border:1px solid #a6a99e;min-height:116px;tab-size:16;color:#142521}details{margin:14px 0 9px}summary{cursor:pointer;font-weight:bold}.outcome{margin-top:18px}.entry{display:grid;grid-template-columns:1fr 1fr 3fr;gap:18px;align-items:start;padding:15px 0;border-top:1px solid #c8c8bd;font-size:15px;overflow-wrap:anywhere}.entry small{font-size:11px}.entry strong{color:#8c3c25}.entry.ready strong{color:#216047}.entry a{white-space:nowrap}.entry p{margin:0 0 6px}.entry p:last-child{margin-bottom:0}.muted{font-size:13px;color:#48554d}.alert{color:#8c3c25}#tally{font-weight:bold;margin-bottom:14px}footer{padding-top:17px;border-top:1px solid #b9bbae;margin-top:24px;font-size:13px}#batch{scroll-margin-top:10px}label{display:block}textarea,pre{border-radius:2px}code{font:14px Consolas,monospace}.flow{display:flex;flex-wrap:wrap;gap:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#edeee6;font:14px/1.45 Consolas,monospace}
+@media(max-width:720px){.cases{grid-template-columns:1fr}.case{padding:18px}.entry{grid-template-columns:1fr 1fr;gap:8px}.entry>div:last-child{grid-column:1/-1}h1{margin:28px 0 13px}button{font-size:14px;padding:12px}header small{font-size:10px}.row{gap:10px}.sm{font-size:14px}header b{font-size:21px}}
+</style></head><body>
+<header><b>Lookgrain</b><small>Workshop &nbsp; / &nbsp; 02 min</small></header>
+<h1>What would you <em>hold?</em></h1>
+<p>Before opening Higgsfield, decide what each shot needs. A product photo tells you what the item looks like. A framing study shows how to photograph it.</p>
+<div id="quiz" class="cases"></div>
+<div class="row buttons"><div class="flow"><button class="go" id="check">Check my decisions</button><button id="reset">Reset exercise</button></div><a href="#batch">Try your own drop ↓</a></div>
+<div id="response" aria-live="polite"></div>
+<section id="batch"><small>Batch check &nbsp; / &nbsp; No uploads</small>
+<h2>Try your own drop</h2>
+<p>Paste up to 250 rows from a spreadsheet, without a header. Use a short code for each style and colour. List only views you checked in approved product photos. This exercise reads your list, not the photographs.</p>
+<label for="input"><b>Product code · Type · Available views · Requested views</b></label>
+<p class="sm">Separate columns with tabs or vertical bars. Separate views with commas. Leave the last column off for the defaults.</p>
+<textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Product rows" wrap="off"></textarea>
+<details><summary>Supported products and views</summary><p class="sm"><b>bag</b> &nbsp; front, detail, worn<br><b>knit</b> &nbsp; front, detail &nbsp; · &nbsp; optional back<br><b>sweatshirt</b> &nbsp; front, detail, back<br><b>shoe</b> &nbsp; side, detail, worn &nbsp; · &nbsp; optional sole</p><p class="sm">Use a unique code of 1–64 characters starting with a letter or digit. A period, dash or underscore can follow. No names, links, credentials or confidential details are needed.</p></details>
+<div class="row"><div class="flow"><button id="run" class="go">Check views</button><button id="restore">Load examples</button></div><button id="download" disabled>Download CSV ↓</button></div>
+<div class="outcome"><div role="status" id="tally"></div><div id="list"></div></div>
+</section>
+<section><small>Next collection</small><h2>Same setup or a new one?</h2>
+<p>Reuse these free studies if the camera angles still work. If a client needs a different treatment, try the same two briefs with your usual process and with Studio. Time both through approval and include every replacement.</p>
+<details><summary>Example agent brief for a bag</summary><p class="sm">Use this only when the front and detail are documented. Have a connected agent inspect the result with Lookgrain Studio. Keep the worn shot on hold without an approved photo. Review every returned source, including what the hands or styling hide.</p><pre id="req"></pre>
+<p class="sm">Ask for a research plan only. Never upload source studies to a generator. The CSV includes generic starter arguments. For a new set of references, the example above uses a subject query, excludes the previous two picks and specifies individual crop requirements. A missing result remains a gap.</p></details>
+<p><a target="_blank" rel="noopener noreferrer" href="https://lookgrain.com/pricing">Lookgrain Studio · US$29 per month ↗</a> &nbsp; <a target="_blank" rel="noopener noreferrer" href="https://github.com/founderphantom/lookgrain-shoot-preflight">Free n8n and agent files ↗</a></p></section>
+<footer>Offline exercise by Lookgrain. No sign-in, calls, image generation or analytics. Edits stay in this tab until reload unless you download a CSV. External links open online. Product approvals, media rights and generator costs remain separate. Independent of Higgsfield and n8n.</footer>
+<script>
+'use strict';
+function planProducts(rows) {
+  const specs = {
+    knit: {views:['front','detail'], category:'knitwear', preferences:['knit structure','neckline','hem']},
+    sweatshirt: {views:['front','detail','back'], preferences:['sweatshirt','back view','crew neck']},
+    bag: {views:['front','detail','worn'], category:'accessories', preferences:['handbag','clasp','strap']},
+    shoe: {views:['side','detail','worn'], category:'footwear', preferences:['footwear','lacing','side profile']}
+  };
+  const rear = ['full look','ig-DgxoasFoAW9-2','Face the rear squarely. Match the front camera height and keep both shoulders visible.','Check the rear artwork, neckline and hem against a real back photo.'];
+  const shots = {
+    knit:{
+      front:['full look','ig-DVd19aWClRL-0','In soft window light, turn the chest to camera with arms clear of the hem.','Check the neckline shape and both sleeve lengths.'],
+      detail:['material detail','ig-DgsRybTkT03-7','Place the neck edge across the upper third. Lower the crop to show where the stitches change.','Check the direction of the rib and stitch spacing.'],
+      back:rear
+    },
+    sweatshirt:{
+      front:['full look','ig-DfZ4TI4mz6U-0','Hold a level front view with both shoulder seams and the full hem visible.','Check the scale and location of the front graphic.'],
+      detail:['material detail','ig-Df0FIHxFW_s-3','Skim light across the chest at a shallow angle. Focus on one edge of the artwork.','Do not turn a print into embroidery or an appliqué into a flat print.'],
+      back:rear
+    },
+    bag:{
+      front:['product hero','ig-DfFfYEmCHEp-0','Set the bag upright on a plain surface. Show both lower corners and the handle attachment points.','Trace the flap and count the handles.'],
+      detail:['accessory detail','ig-DfH3WpCEfvE-1','Come in just above the opening. Keep the fastening and the pocket edge in the same frame.','Count visible pulls and clips. Never add a snap to a hidden closure.'],
+      worn:['full look','ig-Dg-V6CHkxJP-2','Leave space between the elbow and bag. Show where the strap sits and keep the full bag visible.','Check strap width, drop and bag scale against an approved worn view.']
+    },
+    shoe:{
+      side:['product hero','ig-Dg-g-gygsu2-0','Place the shoe on a contrasting surface at sole height. Include heel and toe in profile.','Match sole thickness, toe angle and visible marks.'],
+      detail:['material detail','ig-DgNl4P8Ete4-1','Look straight down over the laces and keep the toe box in focus.','Compare eyelet count, lace path and the upper texture.'],
+      worn:['full look','ig-DePGhdwjtYE-0','Use an ankle-height camera for a small heel lift with the forefoot planted.','Review heel shape and foot contact. Stop if motion requires an unseen outsole.'],
+      sole:['product hero',null,'Obtain a straight, evenly lit view of the full tread before planning this cut.','Compare every groove against an approved underside image. A profile cannot establish tread.']
+    }
+  };
+  const tokens = x => {
+    const a = typeof x === 'string' ? x.split(',') : x;
+    if (!Array.isArray(a) || a.some(v=>typeof v !== 'string')) return null;
+    return [...new Set(a.map(v=>v.trim().toLowerCase()).filter(Boolean))];
+  };
+  if (!Array.isArray(rows) || !rows.length || rows.length>250) throw new Error('Supply 1 to 250 catalogue rows.');
+  const ids = rows.map(x=>typeof x?.sku==='string'?x.sku.trim():'');
+  const counts=new Map();
+  for (const s of ids) counts.set(s.toLowerCase(),(counts.get(s.toLowerCase())||0)+1);
+  return rows.flatMap((row,index)=>{
+    const sku=ids[index], kind=String(row?.kind||'').trim().toLowerCase();
+    const safe=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(sku);
+    const base={row:index+1,sku:safe?sku:'row-'+(index+1),kind:Object.hasOwn(specs,kind)?kind:'unknown'};
+    const stop=issue=>[{...base,view:'',status:'FIX INPUT',issue,direction:'',check:'',framing:'',role:'',studio_args:''}];
+    if (!safe) return stop('Use a short product code starting with a letter or number. Only letters, numbers, periods, hyphens and underscores are allowed.');
+    if (counts.get(sku.toLowerCase())!==1) return stop('Duplicate product code. Give each colour or variant its own code.');
+    if (base.kind==='unknown') return stop('Choose knit, sweatshirt, bag or shoe.');
+    const cfg=specs[kind], available=tokens(row.evidence??[]);
+    const wanted=row.views===undefined||row.views===null||row.views===''?cfg.views:tokens(row.views);
+    const valid=Object.keys(shots[kind]);
+    if (!available || !wanted?.length || [...available,...wanted].some(x=>!valid.includes(x))) return stop('Check the view names. Supported for this product are '+valid.join(', ')+'.');
+    const supported=wanted.filter(v=>available.includes(v) && shots[kind][v][1]);
+    const required={media_type:'photo',product_prominence:'prominent'};
+    if (cfg.category) required.garment_category=cfg.category;
+    const roles=[...new Set(supported.map(v=>shots[kind][v][0]))];
+    const args=JSON.stringify({required,preferences:cfg.preferences,roles,limit:12});
+    return wanted.map(v=>{
+      const [role,id,direction,check]=shots[kind][v];
+      const status=!available.includes(v)?'HOLD PHOTO':!id?'HOLD REFERENCE':'REVIEW';
+      const issue=status==='HOLD PHOTO'?'Request an approved '+v+' photo for this product.':status==='HOLD REFERENCE'?'No suitable framing study in this starter set. Source and verify one separately.':'Confirm the view and product details before use.';
+      return {...base,view:v,status,issue,direction:status==='REVIEW'?direction:'',check,
+        framing:status==='REVIEW'?'https://lookgrain.com/references/'+id:'',role,
+        studio_args:v===supported[0]?args:''};
+    });
+  });
+}
+function csv(records) {
+  const keys=Object.keys(records[0]);
+  const quote=x=>'"'+String(x).replaceAll('"','""')+'"';
+  return [keys.join(','),...records.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n')+'\r\n';
+}
+const samples=[{"sku":"BAG-INK","kind":"bag","evidence":"front,detail"},{"sku":"KNIT-OAT","kind":"knit","evidence":"front,detail"},{"sku":"CREW-MIST","kind":"sweatshirt","evidence":"front,detail"},{"sku":"SHOE-CLAY","kind":"shoe","evidence":"side,detail,worn,sole","views":"side,detail,worn,sole"}]
+const el=id=>document.getElementById(id);
+const questions=[['Ink bag','The client wants a worn shot. You have front and hardware photos, plus a reference showing a different bag on a shoulder.',0],['Clay shoe','The client wants a sole shot. You have a clear photo of the tread, but every study in the starter set shows the upper or the side.',1]];
+const flags=['Ask for a product photo','Find a framing study','Send to review'];
+for (const [i,[title,brief]] of questions.entries()){
+ const card=document.createElement('div');card.className='case';card.setAttribute('role','group');card.setAttribute('aria-label',title);
+ card.innerHTML='<small>Case 0'+(i+1)+'</small><h3>'+title+'</h3><p>'+brief+'</p>'+flags.map((f,k)=>'<label><input name="case'+i+'" type="radio" value="'+k+'">'+f+'</label>').join('');
+ el('quiz').append(card);
+}
+const clearResponse=()=>el('response').replaceChildren();
+el('quiz').onchange=clearResponse;
+el('reset').onclick=()=>{document.querySelectorAll('input:checked').forEach(o=>o.checked=false);clearResponse()};
+el('check').onclick=()=>{
+ const answers=questions.map((q,i)=>document.querySelector('input[name="case'+i+'"]:checked')?.value);
+ if(answers.some(v=>v===undefined)){el('response').textContent='Choose one action for each case.';return}
+ const n=answers.filter((a,i)=>+a===questions[i][2]).length;
+ el('response').innerHTML='<div class="answer"><b>'+n+' of 2 decisions match the checklist.</b><p><b>Ink</b> &nbsp; Ask for an approved worn photo. Another bag cannot establish strap drop.</p><p><b>Clay</b> &nbsp; Find a straight-on sole study. You already have evidence of the tread.</p><p>Try one change below. Add worn to the Ink bag’s available views and run the check again. The Clay sole should stay on hold.</p></div>';
+};
+let current=[];
+const loadExamples=()=>samples.map(r=>[r.sku,r.kind,r.evidence,r.views].filter(x=>x!==undefined).join(' | ')).join('\n');
+const clean=()=>{current=[];el('list').replaceChildren();el('download').disabled=true;el('tally').className='';el('tally').textContent='Run the check to see the shot list.'};
+el('input').oninput=clean;
+el('input').value=loadExamples();
+el('restore').onclick=()=>{el('input').value=loadExamples();clean()};
+function run(){
+ clean();
+ try{
+ const lines=el('input').value.split(/\r?\n/).filter(s=>s.trim());
+ if(lines.length<1||lines.length>250)throw Error('Supply 1 to 250 rows.');
+ const input=lines.map((ln,i)=>{
+ const parts=ln.split(ln.includes('\t')?'\t':'|').map(x=>x.trim());
+ if(parts.length<3||parts.length>4)throw Error('Check row '+(i+1)+'. Use 3 or 4 columns per product.');
+ const [sku,kind,evidence,views]=parts;
+ return {sku,kind,evidence,views};
+ });
+ const results=planProducts(input);
+ const invalid=results.filter(r=>r.status==='FIX INPUT');
+ if(!invalid.length){current=results;el('download').disabled=false}
+ let count=s=>results.filter(x=>x.status===s).length;
+ const noun=(n,one,many)=>n+' '+(n===1?one:many);
+ el('tally').textContent=invalid.length?noun(invalid.length,'row','rows')+' to correct before export.':noun(count('HOLD PHOTO'),'missing photo','missing photos')+' · '+noun(count('HOLD REFERENCE'),'missing study','missing studies')+' · '+count('REVIEW')+' ready for review';
+ let list=el('list');
+ const cell=(tag,str)=>{let x=document.createElement(tag);x.textContent=str;return x};
+ for(let r of invalid.length?invalid:[...results.filter(s=>s.status!=='REVIEW'),...results.filter(s=>s.status==='REVIEW')]){
+ let item=document.createElement('div'),ready=r.status==='REVIEW';item.className='entry'+(ready?' ready':'');
+ const name=cell('div',r.sku);name.append(document.createElement('br'),cell('small','Row '+r.row+(r.view?' / '+r.view:'')));
+ const status=cell('strong',r.status);
+ const copy=document.createElement('div');copy.append(cell('p',ready?r.direction:r.issue));
+ if(r.check){let check=cell('p',r.check);check.className='muted';copy.append(check)}
+ if(ready){const a=cell('a','Framing study ↗');a.href=r.framing;a.rel='noopener noreferrer';a.target='_blank';copy.append(a)}
+ item.append(name,status,copy);list.append(item);
+ }
+ }catch(e){clean();el('tally').textContent=e.message;el('tally').className='alert'}
+}
+el('run').onclick=run;
+el('download').onclick=()=>{
+ if(!current.length)return;
+ const url=URL.createObjectURL(new Blob([csv(current)],{type:'text/csv;charset=utf-8'}));
+ const a=el('download').ownerDocument.createElement('a');a.href=url;a.download='lookgrain-shot-list.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+el('req').textContent=JSON.stringify({
+  "query": "handbag",
+  "required": {
+    "media_type": "photo",
+    "garment_category": "accessories",
+    "product_prominence": "prominent",
+    "material_detail": "visible"
+  },
+  "roles": [
+    "product hero",
+    "accessory detail"
+  ],
+  "limit": 12,
+  "distinct_by": "account",
+  "skip_reference_ids": [
+    "ig-DfFfYEmCHEp-0",
+    "ig-DfH3WpCEfvE-1"
+  ],
+  "shot_requirements": [
+    {
+      "role": "product hero",
+      "field": "lighting",
+      "value": "soft daylight"
+    },
+    {
+      "role": "product hero",
+      "field": "composition",
+      "value": "close up"
+    },
+    {
+      "role": "accessory detail",
+      "field": "composition",
+      "value": "close up"
+    }
+  ],
+  "exclude_unconfirmed": true
+},null,2);
+clean();
+</script></body></html>
