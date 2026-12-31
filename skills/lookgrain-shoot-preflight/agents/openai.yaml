@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lookgrain Shoot Preflight"
+  short_description: "Check product views before a fashion shoot"
+  default_prompt: "Use $lookgrain-shoot-preflight to check this catalogue for missing views and build a sourced shot list before generation."

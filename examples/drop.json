@@ -1,0 +1,6 @@
+[
+  {"sku":"BAG-INK","kind":"bag","evidence":"front,detail"},
+  {"sku":"KNIT-OAT","kind":"knit","evidence":"front,detail"},
+  {"sku":"CREW-MIST","kind":"sweatshirt","evidence":"front,detail"},
+  {"sku":"SHOE-CLAY","kind":"shoe","evidence":"side,detail,worn,sole","views":"side,detail,worn,sole"}
+]

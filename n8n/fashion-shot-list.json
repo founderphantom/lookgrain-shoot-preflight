@@ -1,0 +1,152 @@
+{
+  "name": "Check missing product views and export a fashion shot list with Lookgrain",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6971945f-5de4-4408-8eda-0a3f449ae162",
+      "name": "Start a test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"products\": [\n    {\n      \"sku\": \"BAG-INK\",\n      \"kind\": \"bag\",\n      \"evidence\": \"front,detail\"\n    },\n    {\n      \"sku\": \"KNIT-OAT\",\n      \"kind\": \"knit\",\n      \"evidence\": \"front,detail\"\n    },\n    {\n      \"sku\": \"CREW-MIST\",\n      \"kind\": \"sweatshirt\",\n      \"evidence\": \"front,detail\"\n    },\n    {\n      \"sku\": \"SHOE-CLAY\",\n      \"kind\": \"shoe\",\n      \"evidence\": \"side,detail,worn,sole\",\n      \"views\": \"side,detail,worn,sole\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "c82ed20f-d1e9-448a-9746-593c09d49923",
+      "name": "Edit product rows",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function planProducts(rows) {\n  const specs = {\n    knit: {views:['front','detail'], category:'knitwear', preferences:['knit structure','neckline','hem']},\n    sweatshirt: {views:['front','detail','back'], preferences:['sweatshirt','back view','crew neck']},\n    bag: {views:['front','detail','worn'], category:'accessories', preferences:['handbag','clasp','strap']},\n    shoe: {views:['side','detail','worn'], category:'footwear', preferences:['footwear','lacing','side profile']}\n  };\n  const rear = ['full look','ig-DgxoasFoAW9-2','Face the rear squarely. Match the front camera height and keep both shoulders visible.','Check the rear artwork, neckline and hem against a real back photo.'];\n  const shots = {\n    knit:{\n      front:['full look','ig-DVd19aWClRL-0','In soft window light, turn the chest to camera with arms clear of the hem.','Check the neckline shape and both sleeve lengths.'],\n      detail:['material detail','ig-DgsRybTkT03-7','Place the neck edge across the upper third. Lower the crop to show where the stitches change.','Check the direction of the rib and stitch spacing.'],\n      back:rear\n    },\n    sweatshirt:{\n      front:['full look','ig-DfZ4TI4mz6U-0','Hold a level front view with both shoulder seams and the full hem visible.','Check the scale and location of the front graphic.'],\n      detail:['material detail','ig-Df0FIHxFW_s-3','Skim light across the chest at a shallow angle. Focus on one edge of the artwork.','Do not turn a print into embroidery or an appliqué into a flat print.'],\n      back:rear\n    },\n    bag:{\n      front:['product hero','ig-DfFfYEmCHEp-0','Set the bag upright on a plain surface. Show both lower corners and the handle attachment points.','Trace the flap and count the handles.'],\n      detail:['accessory detail','ig-DfH3WpCEfvE-1','Come in just above the opening. Keep the fastening and the pocket edge in the same frame.','Count visible pulls and clips. Never add a snap to a hidden closure.'],\n      worn:['full look','ig-Dg-V6CHkxJP-2','Leave space between the elbow and bag. Show where the strap sits and keep the full bag visible.','Check strap width, drop and bag scale against an approved worn view.']\n    },\n    shoe:{\n      side:['product hero','ig-Dg-g-gygsu2-0','Place the shoe on a contrasting surface at sole height. Include heel and toe in profile.','Match sole thickness, toe angle and visible marks.'],\n      detail:['material detail','ig-DgNl4P8Ete4-1','Look straight down over the laces and keep the toe box in focus.','Compare eyelet count, lace path and the upper texture.'],\n      worn:['full look','ig-DePGhdwjtYE-0','Use an ankle-height camera for a small heel lift with the forefoot planted.','Review heel shape and foot contact. Stop if motion requires an unseen outsole.'],\n      sole:['product hero',null,'Obtain a straight, evenly lit view of the full tread before planning this cut.','Compare every groove against an approved underside image. A profile cannot establish tread.']\n    }\n  };\n  const tokens = x => {\n    const a = typeof x === 'string' ? x.split(',') : x;\n    if (!Array.isArray(a) || a.some(v=>typeof v !== 'string')) return null;\n    return [...new Set(a.map(v=>v.trim().toLowerCase()).filter(Boolean))];\n  };\n  if (!Array.isArray(rows) || !rows.length || rows.length>250) throw new Error('Supply 1 to 250 catalogue rows.');\n  const ids = rows.map(x=>typeof x?.sku==='string'?x.sku.trim():'');\n  const counts=new Map();\n  for (const s of ids) counts.set(s.toLowerCase(),(counts.get(s.toLowerCase())||0)+1);\n  return rows.flatMap((row,index)=>{\n    const sku=ids[index], kind=String(row?.kind||'').trim().toLowerCase();\n    const safe=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(sku);\n    const base={row:index+1,sku:safe?sku:'row-'+(index+1),kind:Object.hasOwn(specs,kind)?kind:'unknown'};\n    const stop=issue=>[{...base,view:'',status:'FIX INPUT',issue,direction:'',check:'',framing:'',role:'',studio_args:''}];\n    if (!safe) return stop('Use a short product code starting with a letter or number. Only letters, numbers, periods, hyphens and underscores are allowed.');\n    if (counts.get(sku.toLowerCase())!==1) return stop('Duplicate product code. Give each colour or variant its own code.');\n    if (base.kind==='unknown') return stop('Choose knit, sweatshirt, bag or shoe.');\n    const cfg=specs[kind], available=tokens(row.evidence??[]);\n    const wanted=row.views===undefined||row.views===null||row.views===''?cfg.views:tokens(row.views);\n    const valid=Object.keys(shots[kind]);\n    if (!available || !wanted?.length || [...available,...wanted].some(x=>!valid.includes(x))) return stop('Check the view names. Supported for this product are '+valid.join(', ')+'.');\n    const supported=wanted.filter(v=>available.includes(v) && shots[kind][v][1]);\n    const required={media_type:'photo',product_prominence:'prominent'};\n    if (cfg.category) required.garment_category=cfg.category;\n    const roles=[...new Set(supported.map(v=>shots[kind][v][0]))];\n    const args=JSON.stringify({required,preferences:cfg.preferences,roles,limit:12});\n    return wanted.map(v=>{\n      const [role,id,direction,check]=shots[kind][v];\n      const status=!available.includes(v)?'HOLD PHOTO':!id?'HOLD REFERENCE':'REVIEW';\n      const issue=status==='HOLD PHOTO'?'Request an approved '+v+' photo for this product.':status==='HOLD REFERENCE'?'No suitable framing study in this starter set. Source and verify one separately.':'Confirm the view and product details before use.';\n      return {...base,view:v,status,issue,direction:status==='REVIEW'?direction:'',check,\n        framing:status==='REVIEW'?'https://lookgrain.com/references/'+id:'',role,\n        studio_args:v===supported[0]?args:''};\n    });\n  });\n}\n\nconst items=$input.all();\nconst rows=items.length===1 && Array.isArray(items[0].json.products)?items[0].json.products:items.map(item=>item.json);\nreturn planProducts(rows).map(json=>({json,pairedItem:{item:items.length===1?0:json.row-1}}));"
+      },
+      "id": "aeb0d7b3-3d28-4eac-a79c-1d0504ea8caa",
+      "name": "Check each requested view",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        565,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "shot-list.csv",
+          "headerRow": true
+        }
+      },
+      "id": "477af194-d1ba-46d5-a6b4-55b739624887",
+      "name": "Download shot list",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        875,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 603,
+        "height": 749,
+        "color": 1,
+        "content": "### How it works\nRun the manual trigger to create a fashion shot list before a shoot or an image batch. Each row describes one product and the views you have already checked. The workflow compares them with your shot requirements. It does not inspect photographs. It flags missing product photos, unsupported inputs and a missing framing example separately. The final node produces a CSV with one row per requested view or input issue.\n\n### Setup\nNo credentials or images are required. Run the four sample products. Expect nine views to review, two missing photos and one missing reference. Download the CSV from the last node. Open a Lookgrain link for a framing example of another product. Use only approved assets in production.\n\n### Customization\nReplace the sample rows with up to 250 products. Provide a unique sku, kind and comma-separated evidence. Knit uses front and detail. Sweatshirt adds back. Bag uses front, detail and worn. Shoe uses side, detail and worn. Use views to select a subset or add back for knit or sole for shoe. The optional studio_args column contains search inputs. No searches run automatically."
+      },
+      "id": "1ce01f5c-2ddc-42af-9fd3-69a8030914c5",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -737,
+        -218
+      ]
+    },
+    {
+      "parameters": {
+        "width": 522,
+        "height": 412,
+        "color": 7,
+        "content": "## Prepare your catalogue\nReplace the examples or connect one item per style directly to the view check. List only approved views."
+      },
+      "id": "cbd97e12-84da-491f-8b7c-3635b0d46dfd",
+      "name": "Product table",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -83,
+        -170
+      ]
+    },
+    {
+      "parameters": {
+        "width": 615,
+        "height": 412,
+        "color": 7,
+        "content": "## Check the holds before generation\nRequest missing photos and verify framing separately. Review the shot list with the producer before using any direction."
+      },
+      "id": "55f3ec57-6001-41d1-8de0-b81c6360b996",
+      "name": "Production handoff",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        475,
+        -170
+      ]
+    }
+  ],
+  "connections": {
+    "Start a test": {
+      "main": [
+        [
+          {
+            "node": "Edit product rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit product rows": {
+      "main": [
+        [
+          {
+            "node": "Check each requested view",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check each requested view": {
+      "main": [
+        [
+          {
+            "node": "Download shot list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
